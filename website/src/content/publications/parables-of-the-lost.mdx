@@ -1,0 +1,47 @@
+---
+title: The parables of the lost
+subtitle: A sheep, a coin, and a son. Read the three parables in Luke 15 side by side and trace the invitation to rejoice when someone returns.
+date: '2026-11-29'
+categories: [jesus-christ, scriptures, gospel-principles]
+tags: [Luke 15, New Testament, Parables]
+type: Illustrated scripture study
+evergreen: true
+graphic:
+  src: /graphics/parables-of-the-lost.svg
+  alt: Three illustrated panels pair a sheep with Luke 15 verses 3–7, a coin with verses 8–10, and a home with verses 11–32.
+  caption: Read from left to right in the order the stories appear in Luke 15.
+socialGraphic: /downloads/parables-of-the-lost-classroom.png
+scripture:
+  - {label: 'Luke 15:1–2 · The setting', url: 'https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p1-p2#p1'}
+  - {label: 'Luke 15:3–7 · The sheep', url: 'https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p3-p7#p3'}
+  - {label: 'Luke 15:8–10 · The coin', url: 'https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p8-p10#p8'}
+  - {label: 'Luke 15:11–32 · The two sons', url: 'https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng&id=p11-p32#p11'}
+questions:
+  - Who receives an invitation to rejoice in each story? How does the elder son respond?
+  - Why might the opening scene in verses 1–2 matter for understanding the last conversation in the chapter?
+teaching:
+  - Display the wide graphic. Give each group one passage and ask them to identify who acts, who returns, and who is invited to share in the joy.
+  - Read verses 25–32 together. Leave time for the class to consider the father's invitation to his elder son.
+sources: [luke-15]
+methodology: We read Luke 15 in the English New Testament and manually recorded the inclusive verse boundaries of its three narratives. The illustrations represent their subjects. The reading guide shows verse spans in narrative order. The length of a passage measures space on the page and carries no ranking of spiritual importance.
+pipeline: data-science/pipelines/parables.py
+downloads:
+  - {label: 'Classroom slide · 16:9 PNG', path: /downloads/parables-of-the-lost-classroom.png}
+  - {label: 'Printable PDF', path: /downloads/parables-of-the-lost.pdf}
+  - {label: 'High-resolution PNG', path: /downloads/parables-of-the-lost.png}
+  - {label: 'Scalable SVG', path: /graphics/parables-of-the-lost.svg}
+  - {label: 'Reference data · JSON', path: /data/parables-of-the-lost.json}
+---
+
+import outline from '../../../public/data/parables-of-the-lost.json';
+import ReadingGuide from '../../visualizations/ReadingGuide.astro';
+
+## Who is invited to rejoice?
+
+Begin with the people listening. Luke introduces these stories with a complaint about the company Jesus keeps at meals. Read verses 1–2, then keep those listeners in mind as the setting moves from a flock to a household.
+
+The shepherd calls his friends and neighbors after finding the sheep. The woman does the same after finding her coin. Read the two endings together and notice how Jesus connects each discovery with repentance and joy.
+
+In the third story the father welcomes his returning son, but the scene continues outside the celebration. The elder son hears the music and stays outside. His father comes out to speak to him too. Luke ends the chapter with their conversation, leaving room for a reader to consider how to respond to the invitation.
+
+<ReadingGuide reference={outline.reference} sections={outline.sections} lastVerse={32} chapterUrl="https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng" />

@@ -1,0 +1,33 @@
+# Project state
+
+## 2026-11-29 · Initial local scaffold
+
+The site builds 23 static pages, an RSS feed, and an XML sitemap. Its first study, **The parables of the lost**, has a permanent journal URL, an original three-panel infographic, an accessible verse-span guide and table, discussion questions, teaching notes, references, and a reproducible classroom package. The direct download formats are SVG, high-resolution PNG, 16:9 classroom PNG, US Letter landscape PDF, and original JSON.
+
+Three weekly assignments have been checked against the official 2026 Old Testament manual. The archive covers November 16 through December 6. The Luke 15 study stands independently of those Old Testament assignments. All eleven collection pages are available. Empty collections identify their status.
+
+## Decisions in place
+
+- Astro 7, strict TypeScript, Tailwind CSS, and local fonts supply the static editorial site. New stories are content files. Site visitors need no account.
+- D3 computes the verse guide during the build. Standard passage links provide interaction. The optional browser code handles the current local date, journal search, copying links, and printing.
+- Python and uv have their own lockfile and environment. The website consumes committed exports. Raw third-party files are ignored. The registry distinguishes verified references from candidate sources and records permissions.
+- The sample uses a manually verified reading outline and original visual interpretation. Source text and proprietary databases remain with their publishers.
+- The software license proposal is MIT. The owner still needs to decide the scope and grant for original code, writing, graphics, and data. Font license notices ship with the website.
+
+## Local verification
+
+A clean npm installation from the lockfile, ESLint, Astro type checking, the production build, and four website tests passed. The site tests cover date boundaries, built local links and assets, publication downloads, RSS, and sitemap output. The independent Python environment synchronized from its lock, Ruff passed, and four tests passed. Two exports in the same environment produced byte-identical classroom packages. Rendering PNG/PDF on a different system can depend on installed fonts and Cairo.
+
+A local Chromium session exercised lesson selection on November 29 and November 30 and a missing week in 2027. It opened a lesson, downloaded the printable PDF, copied a story URL, searched the journal, applied print CSS, and read a story with JavaScript disabled. Home and story layouts were checked at 320, 390, 768, and 1024 CSS pixels, with a desktop view at 1400 pixels.
+
+Automated axe checks reported zero WCAG 2 A/AA and 2.1 A/AA violations on nine representative routes. Keyboard, screen-reader, projection, and print review with real readers remains valuable.
+
+The CI definition is present. A hosted GitHub Actions result, Cloudflare deployment, domain attachment, physical print test, and in-class projection test remain pending.
+
+## Next editorial decisions
+
+1. Read Luke 15:1–32 with the graphic and a second reviewer. In particular, check whether readers follow the shift to the elder son in verses 25–32.
+2. Give a Sunday School teacher the slide and one discussion question. Ask what they can read from the back of the room. Print the PDF and revise labels or contrast if needed.
+3. Agree on original asset reuse terms and the code license. Confirm attribution and permission for each downloadable item.
+4. Select the next visual question and identify its smallest verifiable unit of data. One candidate is a two-account Resurrection reading guide, with each observation tied to a verse and differences preserved.
+5. Add verified curriculum weeks as needed. Follow the Cloudflare procedure in the architecture guide when the owner is ready to publish.

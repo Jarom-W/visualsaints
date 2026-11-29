@@ -1,0 +1,72 @@
+[
+  {
+    "id": "luke-15",
+    "name": "Luke 15",
+    "url": "https://www.churchofjesuschrist.org/study/scriptures/nt/luke/15?lang=eng",
+    "publisher": "The Church of Jesus Christ of Latter-day Saints",
+    "description": "Official English-language scripture reference used to check the reading outline.",
+    "acquiredOn": null,
+    "coverage": "Luke 15:1–32",
+    "license": "Unverified",
+    "redistribution": "unknown",
+    "attribution": "Link the named source and publisher when citing it. Additional requirements need review before reuse.",
+    "verification": "verified-reference",
+    "limitations": "Read on 2026-11-29. The local dataset contains original descriptions and verse pointers. Outline boundaries are editorial."
+  },
+  {
+    "id": "come-follow-me-2026",
+    "name": "Come, Follow Me for Home and Church, Old Testament 2026",
+    "url": "https://www.churchofjesuschrist.org/study/manual/come-follow-me-for-home-and-church-old-testament-2026?lang=eng",
+    "publisher": "The Church of Jesus Christ of Latter-day Saints",
+    "description": "Official weekly reading calendar.",
+    "acquiredOn": null,
+    "coverage": "English 2026 Old Testament home and church curriculum",
+    "license": "Unverified",
+    "redistribution": "unknown",
+    "attribution": "Link the named source and publisher when citing it. Additional requirements need review before reuse.",
+    "verification": "verified-reference",
+    "limitations": "Checked on 2026-11-29. The schedule is a reference for manually verified assignments. Lesson commentary and illustrations remain with the publisher."
+  },
+  {
+    "id": "byu-scripture-citation-index",
+    "name": "Scripture Citation Index",
+    "url": "https://scriptures.byu.edu/",
+    "publisher": "Brigham Young University",
+    "description": "Index for exploring scripture citations.",
+    "acquiredOn": null,
+    "coverage": "Scope and edition require verification",
+    "license": "Unverified",
+    "redistribution": "unknown",
+    "attribution": "Link the named source and publisher when citing it. Additional requirements need review before reuse.",
+    "verification": "candidate",
+    "limitations": "The underlying database has not been acquired. Confirm permission with its maintainers before reuse."
+  },
+  {
+    "id": "byu-general-conference-footnotes",
+    "name": "General Conference Footnotes Database",
+    "url": "https://github.com/BYU-ODH/general-conference-footnotes-db",
+    "publisher": "BYU Office of Digital Humanities",
+    "description": "Research project on footnotes in general conference addresses.",
+    "acquiredOn": null,
+    "coverage": "Review dates, omissions and the specific files before use",
+    "license": "Repository displays Apache-2.0. Scope for underlying third-party material needs verification.",
+    "redistribution": "unknown",
+    "attribution": "Link the named source and publisher when citing it. Additional requirements need review before reuse.",
+    "verification": "candidate",
+    "limitations": "Check file-level scope and underlying publication rights before any acquisition or redistribution."
+  },
+  {
+    "id": "general-conference",
+    "name": "General Conference",
+    "url": "https://www.churchofjesuschrist.org/study/general-conference?lang=eng",
+    "publisher": "The Church of Jesus Christ of Latter-day Saints",
+    "description": "Official published conference addresses.",
+    "acquiredOn": null,
+    "coverage": "General conference archive",
+    "license": "Unverified",
+    "redistribution": "unknown",
+    "attribution": "Link the named source and publisher when citing it. Additional requirements need review before reuse.",
+    "verification": "candidate",
+    "limitations": "Verify the individual address, speaker, session, and context at the time of citation."
+  }
+]

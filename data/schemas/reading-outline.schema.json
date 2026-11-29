@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "sourceId", "verifiedOn", "reference", "sections"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "sourceId": {"type": "string", "minLength": 1},
+    "verifiedOn": {"type": "string", "format": "date"},
+    "reference": {"type": "string", "minLength": 1},
+    "sections": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["sequence", "subject", "startVerse", "endVerse", "observation"],
+        "properties": {
+          "sequence": {"type": "integer", "minimum": 1},
+          "subject": {"type": "string", "minLength": 1},
+          "startVerse": {"type": "integer", "minimum": 1},
+          "endVerse": {"type": "integer", "minimum": 1},
+          "observation": {"type": "string", "minLength": 1}
+        }
+      }
+    }
+  }
+}

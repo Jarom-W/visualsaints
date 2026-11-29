@@ -1,0 +1,19 @@
+Licensing status
+
+The owner is reviewing a software license for the original Visual Saints
+application and research code. The MIT License is recommended for that code.
+This notice records a proposal. Adoption requires an explicit owner decision.
+
+Editorial writing, original artwork, classroom downloads, and curated data
+have separate rights and usage considerations. The site is intended for free
+personal and classroom study. A general republication license for these
+materials is pending review.
+
+Third-party code, fonts, publications, and datasets retain their respective
+licenses and rights. The source registry records the evidence available for
+individual sources. A source citation is not a grant of redistribution rights.
+
+The bundled Source Serif 4 and IBM Plex Sans fonts carry the upstream SIL
+Open Font License notices in website/public/licenses/.
+
+Proposed software license text: https://opensource.org/license/mit

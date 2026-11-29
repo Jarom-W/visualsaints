@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import CurrentWeek from "../../components/CurrentWeek.astro";
+import Archive from "../../components/Archive.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import { weeks } from "../../utils/library";
+const entries = await weeks();
+const years = [...new Set(entries.map((w) => w.data.year))].reverse();
+---
+
+<Base title="Come, Follow Me"
+  ><header class="page-head">
+    <p class="kicker">Curriculum collection</p><h1>Come, Follow Me</h1><p
+      class="deck"
+    >
+      Weekly scripture assignments, official lessons, and companion graphics for
+      teaching at home or in class.
+    </p>
+  </header><CurrentWeek />
+  <section id="archive">
+    <SectionTitle title="Lesson archive" />{
+      years.map((year) => (
+        <section class="year-block">
+          <h3>
+            <a href={"/come-follow-me/" + year + "/"}>{year} curriculum</a>
+          </h3>
+          <Archive entries={entries.filter((w) => w.data.year === year)} />
+        </section>
+      ))
+    }
+  </section></Base
+>

@@ -1,0 +1,15 @@
+---
+import { render } from "astro:content";
+import Publication from "../../layouts/Publication.astro";
+import { publications } from "../../utils/library";
+export async function getStaticPaths() {
+  return (await publications()).map((entry) => ({
+    params: { id: entry.id },
+    props: { entry },
+  }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Publication entry={entry}><Content /></Publication>

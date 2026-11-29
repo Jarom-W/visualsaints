@@ -1,0 +1,188 @@
+---
+import Base from "./Base.astro";
+import Figure from "../components/Figure.astro";
+import SectionTitle from "../components/SectionTitle.astro";
+import PublicationCard from "../components/PublicationCard.astro";
+import Icon from "../components/Icon.astro";
+import { publications, type Publication } from "../utils/library";
+import { formatDay } from "../utils/dates";
+import { categories } from "../utils/categories";
+import registry from "../../../data/sources/registry.json";
+const { entry } = Astro.props as { entry: Publication };
+const { data } = entry;
+const related = (await publications()).filter((p) =>
+  data.related.includes(p.id),
+);
+---
+
+<Base
+  title={data.title}
+  description={data.subtitle}
+  image={data.socialGraphic}
+  article
+>
+  <div class="breadcrumb"><a href="/journal/">Journal</a> / {data.type}</div>
+  <article>
+    <header class="article-header">
+      <div class="topic-links">
+        {
+          data.categories.map((id) => (
+            <a class="topic" href={"/collections/" + id + "/"}>
+              {categories[id][0]}
+            </a>
+          ))
+        }
+      </div>
+      <h1>{data.title}</h1><p class="deck">{data.subtitle}</p><p class="byline">
+        Visual Saints <span>·</span>
+        <time datetime={data.date}>{formatDay(data.date)}</time>
+      </p>
+      <div class="toolbar">
+        {
+          data.downloads.length > 0 && (
+            <a class="tool" href="#downloads">
+              <Icon name="download" /> Downloads
+            </a>
+          )
+        }
+        <button class="tool print-control" hidden>
+          <Icon name="print" /> Print
+        </button>
+        <button class="tool share-control" hidden>
+          <Icon name="link" /><span>Copy link</span>
+        </button><span class="share-status" role="status"></span>
+      </div>
+    </header>
+    <Figure graphic={data.graphic} />
+    <div class="article-columns">
+      <div class="prose">
+        <slot />
+        {data.supportingGraphics.map((graphic) => <Figure graphic={graphic} />)}
+        {
+          data.context && (
+            <section>
+              <h2>Historical context</h2>
+              <p>{data.context}</p>
+            </section>
+          )
+        }
+        {
+          data.questions.length > 0 && (
+            <section>
+              <h2>Discussion questions</h2>
+              <ol>
+                {data.questions.map((q) => (
+                  <li>{q}</li>
+                ))}
+              </ol>
+            </section>
+          )
+        }
+        {
+          data.teaching.length > 0 && (
+            <section>
+              <h2>Teaching suggestions</h2>
+              <ul>
+                {data.teaching.map((t) => (
+                  <li>{t}</li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        <section id="method">
+          <h2>Sources &amp; methodology</h2><p>{data.methodology}</p><ul>
+            {
+              data.sources.map((id) => {
+                const s = registry.find((r) => r.id === id)!;
+                return (
+                  <li>
+                    <a href={s.url}>{s.name}</a> · {s.publisher}
+                  </li>
+                );
+              })
+            }
+          </ul>
+          {
+            data.pipeline && (
+              <p>
+                Reproduce this graphic with <code>{data.pipeline}</code> in the
+                Visual Saints repository.
+              </p>
+            )
+          }
+        </section>
+      </div>
+      <aside class="article-aside">
+        {
+          data.downloads.length > 0 && (
+            <section id="downloads">
+              <p class="kicker">Teaching resources</p>
+              <h2>Download the graphic</h2>
+              <ul class="download-list">
+                {data.downloads.map((d) => (
+                  <li>
+                    <a href={d.path} download>
+                      <Icon name="download" />
+                      {d.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+        {
+          [
+            { items: data.scripture, heading: "Scripture references" },
+            { items: data.conference, heading: "General conference" },
+          ].map(
+            ({ items, heading }) =>
+              items.length > 0 && (
+                <section>
+                  <h2>{heading}</h2>
+                  <ul class="link-list">
+                    {items.map((ref) => (
+                      <li>
+                        <a href={ref.url}>{ref.label}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ),
+          )
+        }
+        {data.tags.length > 0 && <p class="tags">{data.tags.join(" / ")}</p>}
+      </aside>
+    </div>
+  </article>
+  {
+    related.length > 0 && (
+      <section>
+        <SectionTitle title="Related publications" />
+        <div class="pub-grid">
+          {related.map((p) => (
+            <PublicationCard entry={p} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+</Base>
+<script>
+  const print = document.querySelector<HTMLButtonElement>(".print-control")!;
+  print.hidden = false;
+  print.addEventListener("click", () => window.print());
+  const share = document.querySelector<HTMLButtonElement>(".share-control")!;
+  share.hidden = !navigator.clipboard;
+  share.addEventListener("click", async () => {
+    const status = document.querySelector(".share-status")!;
+    try {
+      await navigator.clipboard.writeText(location.origin + location.pathname);
+      status.textContent = "Link copied.";
+    } catch {
+      status.textContent =
+        "Copy the address from your browser to share this study.";
+    }
+  });
+</script>

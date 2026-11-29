@@ -1,0 +1,19 @@
+---
+import { weekUrl, type Week } from "../utils/library";
+import { weekLabel } from "../utils/dates";
+const { entries } = Astro.props as { entries: Week[] };
+---
+
+<ul class="archive-list">
+  {
+    entries.toReversed().map((w) => (
+      <li>
+        <a href={weekUrl(w)}>
+          <span>{weekLabel(w.data.start, w.data.end)}</span>
+          <strong>{w.data.readings.join(" · ")}</strong>
+          <small>{w.data.standardWork}</small>
+        </a>
+      </li>
+    ))
+  }
+</ul>

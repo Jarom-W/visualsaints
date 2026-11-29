@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "id",
+      "name",
+      "url",
+      "publisher",
+      "description",
+      "acquiredOn",
+      "coverage",
+      "license",
+      "redistribution",
+      "attribution",
+      "verification",
+      "limitations"
+    ],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "name": {
+        "type": "string",
+        "minLength": 1
+      },
+      "url": {
+        "type": "string",
+        "format": "uri",
+        "pattern": "^https://"
+      },
+      "publisher": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": {
+        "type": "string",
+        "minLength": 1
+      },
+      "acquiredOn": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "coverage": {
+        "type": "string",
+        "minLength": 1
+      },
+      "license": {
+        "type": "string",
+        "minLength": 1
+      },
+      "redistribution": {
+        "enum": [
+          "unknown",
+          "restricted",
+          "permitted"
+        ]
+      },
+      "attribution": {
+        "type": "string",
+        "minLength": 1
+      },
+      "verification": {
+        "enum": [
+          "candidate",
+          "verified-reference"
+        ]
+      },
+      "limitations": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

@@ -1,0 +1,41 @@
+---
+interface Props {
+  name:
+    | "book"
+    | "search"
+    | "download"
+    | "expand"
+    | "calendar"
+    | "feed"
+    | "print"
+    | "link"
+    | "layers";
+  size?: number;
+}
+const { name, size = 18 } = Astro.props;
+const paths = {
+  book: "M3 5q5-2 9 1 4-3 9-1v14q-5-2-9 1-4-3-9-1z M12 6v14",
+  search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0z M15.5 15.5l5 5",
+  download: "M12 3v12m-5-5 5 5 5-5 M4 16v5h16v-5",
+  expand: "M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5",
+  calendar: "M4 5h16v16H4z M8 3v4m8-4v4M4 10h16",
+  feed: "M5 18a1 1 0 1 1 0 2 1 1 0 0 1 0-2z M4 11a9 9 0 0 1 9 9 M4 4a16 16 0 0 1 16 16",
+  print: "M7 8V3h10v5 M7 17H3V9h18v8h-4 M7 14h10v7H7z",
+  link: "M9 15l6-6m-5-2 2-2a5 5 0 0 1 7 7l-2 2m-3 3-2 2a5 5 0 0 1-7-7l2-2",
+  layers: "M2 8l10-5 10 5-10 5z M2 12l10 5 10-5 M2 16l10 5 10-5",
+};
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.55"
+  stroke-linejoin="round"
+  stroke-linecap="round"
+  aria-hidden="true"
+>
+  <path d={paths[name]}></path>
+</svg>

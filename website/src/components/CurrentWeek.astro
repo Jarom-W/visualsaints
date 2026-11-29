@@ -1,0 +1,94 @@
+---
+import { weekOn, localDay, weekLabel } from "../utils/dates";
+import { weeks, weekUrl, publications, storyUrl } from "../utils/library";
+import Icon from "./Icon.astro";
+const entries = await weeks();
+const stories = await publications();
+const today = localDay();
+
+const records = entries.map((w) => ({
+  start: w.data.start,
+  end: w.data.end,
+  label: weekLabel(w.data.start, w.data.end),
+  work: w.data.standardWork,
+  reading: w.data.readings.join(" · "),
+  url: weekUrl(w),
+  related: stories
+    .filter((p) => p.data.weeks.includes(w.id))
+    .map((p) => ({ title: p.data.title, url: storyUrl(p) })),
+}));
+const row = weekOn(records, today);
+---
+
+<section class="current-week" data-week-panel>
+  <div class="week-intro">
+    <div class="icon-box"><Icon name="book" size={28} /></div><div>
+      <p class="kicker">Weekly study</p><h2>Come, Follow Me</h2>
+    </div>
+  </div>
+  <div class="week-info" aria-live="polite">
+    <p class="week-date" data-week-date>
+      {row ? row.label + " / " + row.work : "Current week"}
+    </p>
+    <p class="week-readings" data-week-title>
+      {row?.reading ?? "No verified assignment is available for this week."}
+    </p>
+    <div data-related>
+      {
+        row?.related.map((p) => (
+          <a class="sub-link" href={p.url}>
+            {p.title}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+  <a
+    class="light-button"
+    data-week-link
+    href={row?.url ?? "/come-follow-me/#archive"}
+  >
+    {row ? "Explore lesson" : "Browse archive"}
+  </a>
+  <script
+    type="application/json"
+    data-weeks
+    set:html={JSON.stringify(records).replace(/</g, "\\u003c")}
+  />
+</section>
+<script>
+  import { weekOn, localDay } from "../utils/dates";
+  for (const panel of document.querySelectorAll<HTMLElement>(
+    "[data-week-panel]",
+  )) {
+    const records: {
+      start: string;
+      end: string;
+      label: string;
+      work: string;
+      reading: string;
+      url: string;
+      related: { title: string; url: string }[];
+    }[] = JSON.parse(panel.querySelector("[data-weeks]")!.textContent!);
+    const today = localDay();
+    const row = weekOn(records, today);
+    panel.querySelector("[data-week-date]")!.textContent = row
+      ? row.label + " / " + row.work
+      : "Current week";
+    panel.querySelector("[data-week-title]")!.textContent =
+      row?.reading ?? "No verified assignment is available for this week.";
+    const link = panel.querySelector<HTMLAnchorElement>("[data-week-link]")!;
+    link.href = row?.url ?? "/come-follow-me/#archive";
+    link.textContent = row ? "Explore lesson" : "Browse archive";
+    const related = panel.querySelector("[data-related]")!;
+    related.replaceChildren(
+      ...(row?.related ?? []).map((story) => {
+        const a = document.createElement("a");
+        a.href = story.url;
+        a.textContent = story.title;
+        a.className = "sub-link";
+        return a;
+      }),
+    );
+  }
+</script>

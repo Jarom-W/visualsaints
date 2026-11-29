@@ -1,0 +1,18 @@
+---
+import Icon from "./Icon.astro";
+interface Props {
+  graphic: { src: string; alt: string; caption?: string };
+}
+const { graphic } = Astro.props;
+---
+
+<figure class="figure">
+  <a href={graphic.src} aria-label="Open full-size graphic">
+    <img src={graphic.src} alt={graphic.alt} />
+  </a>
+  <figcaption>
+    <span>{graphic.caption}</span><a class="tool" href={graphic.src}>
+      <Icon name="expand" /> Full size
+    </a>
+  </figcaption>
+</figure>

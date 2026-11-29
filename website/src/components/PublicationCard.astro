@@ -1,0 +1,23 @@
+---
+import { storyUrl, type Publication } from "../utils/library";
+import { formatDay } from "../utils/dates";
+const { entry } = Astro.props as { entry: Publication };
+---
+
+<article class="pub-card">
+  <a class="plate-link" href={storyUrl(entry)} tabindex="-1" aria-hidden="true">
+    <img
+      src={entry.data.graphic.src}
+      alt=""
+      loading="lazy"
+      width="1600"
+      height="900"
+    />
+  </a>
+  <p class="kicker">{entry.data.type}</p><h3>
+    <a href={storyUrl(entry)}>{entry.data.title}</a>
+  </h3>
+  <p>{entry.data.subtitle}</p><time datetime={entry.data.date}>
+    {formatDay(entry.data.date)}
+  </time>
+</article>

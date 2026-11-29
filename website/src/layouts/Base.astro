@@ -1,0 +1,123 @@
+---
+import "@fontsource/source-serif-4/latin-400.css";
+import "@fontsource/source-serif-4/latin-600.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "../styles/site.css";
+import Wordmark from "../components/Wordmark.astro";
+import Icon from "../components/Icon.astro";
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  article?: boolean;
+}
+const {
+  title,
+  description = "A free, independent visual journal for exploring the gospel of Jesus Christ through scripture, data, and original illustrations.",
+  image,
+  article,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  ["Journal", "/journal/"],
+  ["Come, Follow Me", "/come-follow-me/"],
+  ["Collections", "/collections/"],
+  ["About", "/about/"],
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <title>{title} · Visual Saints</title><meta
+      name="description"
+      content={description}
+    />
+    <link rel="canonical" href={canonical} /><link
+      rel="icon"
+      href="/favicon.svg"
+      type="image/svg+xml"
+    />
+    <link
+      rel="alternate"
+      type="application/rss+xml"
+      title="Visual Saints"
+      href="/rss.xml"
+    />
+    <meta property="og:title" content={title + " · Visual Saints"} /><meta
+      property="og:description"
+      content={description}
+    />
+    <meta property="og:type" content={article ? "article" : "website"} /><meta
+      property="og:site_name"
+      content="Visual Saints"
+    />
+    <meta property="og:url" content={canonical.href} />
+    {
+      image && (
+        <meta property="og:image" content={new URL(image, Astro.site).href} />
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="topline">
+        <div class="wrap">
+          <span>An independent gospel study publication</span><span>
+            See the gospel in a new light.
+          </span>
+        </div>
+      </div>
+      <div class="wrap mast">
+        <Wordmark />
+        <nav aria-label="Main navigation">
+          {
+            nav.map(([label, href]) => (
+              <a
+                href={href}
+                aria-current={
+                  Astro.url.pathname.startsWith(href) ? "location" : undefined
+                }
+              >
+                {label}
+              </a>
+            ))
+          }
+        </nav>
+        <a
+          class="search-link"
+          href="/journal/#search"
+          aria-label="Search the journal"
+        >
+          <Icon name="search" size={20} />
+        </a>
+      </div>
+    </header>
+    <main class="wrap" id="main"><slot /></main>
+    <footer>
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <Wordmark compact /><p>See the gospel in a new light.</p>
+          </div><div>
+            <a href="/about/">About the project</a><a href="/sources/">
+              Sources &amp; methodology
+            </a><a href="/rss.xml">RSS feed</a>
+          </div>
+        </div>
+        <p class="disclaimer">
+          Visual Saints is an independent educational project. It is not
+          affiliated with or endorsed by The Church of Jesus Christ of
+          Latter-day Saints.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

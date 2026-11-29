@@ -1,0 +1,23 @@
+---
+import { categories, illustrated } from "../utils/categories";
+---
+
+<div class="collection-grid">
+  {
+    illustrated.map((id) => (
+      <a class="collection-card" href={"/collections/" + id + "/"}>
+        <img
+          src={"/graphics/collection-" + id + ".svg"}
+          alt=""
+          width="640"
+          height="300"
+          loading="lazy"
+        />
+        <div>
+          <h3>{categories[id][0]}</h3>
+          <p>{categories[id][1]}</p>
+        </div>
+      </a>
+    ))
+  }
+</div>

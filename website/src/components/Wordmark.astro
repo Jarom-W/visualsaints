@@ -1,0 +1,33 @@
+---
+interface Props {
+  compact?: boolean;
+}
+const { compact = false } = Astro.props;
+---
+
+<a class:list={["brand", { compact }]} href="/" aria-label="Visual Saints home">
+  <svg
+    viewBox="0 0 58 58"
+    width="46"
+    height="46"
+    fill="none"
+    aria-hidden="true"
+  >
+    {
+      Array.from({ length: 32 }, (_, i) => (
+        <line
+          x1="29"
+          y1={i % 2 ? 7 : 2}
+          x2="29"
+          y2="17"
+          transform={"rotate(" + i * 11.25 + " 29 29)"}
+          stroke="currentColor"
+          stroke-width={i % 2 ? 1 : 1.55}
+        />
+      ))
+    }
+    <circle cx="29" cy="29" r="8.3" stroke="currentColor" stroke-width="1.5">
+    </circle><circle cx="29" cy="29" r="3" fill="currentColor"></circle>
+  </svg>
+  <span>Visual Saints</span>
+</a>

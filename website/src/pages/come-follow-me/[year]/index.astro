@@ -1,0 +1,29 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Archive from "../../../components/Archive.astro";
+import { weeks } from "../../../utils/library";
+export async function getStaticPaths() {
+  return [...new Set((await weeks()).map((w) => w.data.year))].map((y) => ({
+    params: { year: String(y) },
+  }));
+}
+const year = Number(Astro.params.year);
+const entries = (await weeks()).filter((w) => w.data.year === year);
+---
+
+<Base title={year + " curriculum"}
+  ><p class="breadcrumb">
+    <a href="/come-follow-me/">Come, Follow Me</a> / {year}
+  </p><header class="page-head">
+    <p class="kicker">Lesson archive</p><h1>{year} curriculum</h1>
+  </header>{
+    [...new Set(entries.map((w) => w.data.standardWork))].map((work) => (
+      <section>
+        <h2>{work}</h2>
+        <Archive
+          entries={entries.filter((w) => w.data.standardWork === work)}
+        />
+      </section>
+    ))
+  }</Base
+>

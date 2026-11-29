@@ -1,0 +1,73 @@
+---
+import { scaleLinear } from "d3";
+interface Props {
+  reference: string;
+  sections: {
+    subject: string;
+    startVerse: number;
+    endVerse: number;
+    observation: string;
+  }[];
+  chapterUrl: string;
+  lastVerse: number;
+}
+const { reference, sections, chapterUrl, lastVerse } = Astro.props;
+const firstVerse = sections[0].startVerse;
+const spans = [
+  ...(firstVerse > 1
+    ? [{ subject: "Setting", startVerse: 1, endVerse: firstVerse - 1 }]
+    : []),
+  ...sections,
+];
+const pos = scaleLinear([1, lastVerse + 1], [0, 100]);
+function verseUrl(start: number, end: number) {
+  const url = new URL(chapterUrl);
+  url.searchParams.set("id", "p" + start + "-p" + end);
+  url.hash = "p" + start;
+  return url.href;
+}
+---
+
+<section class="reading-guide">
+  <h3>Read the chapter by verse</h3><p>
+    Each band covers one passage. Select a band to read it in context.
+  </p>
+  <div class="reading-bands" aria-label={"Verse spans in " + reference}>
+    {
+      spans.map((s, i) => (
+        <a
+          href={verseUrl(s.startVerse, s.endVerse)}
+          style={"width:" + (pos(s.endVerse + 1) - pos(s.startVerse)) + "%"}
+          class={"band band-" + i}
+          aria-label={
+            s.subject + ", verses " + s.startVerse + " through " + s.endVerse
+          }
+        >
+          {s.startVerse}
+        </a>
+      ))
+    }
+  </div>
+  <table>
+    <caption>Passages in narrative order, {reference}</caption><thead>
+      <tr>
+        <th scope="col">Subject</th><th scope="col">Verses</th><th scope="col">
+          What to look for
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        sections.map((s) => (
+          <tr>
+            <th scope="row">{s.subject}</th>
+            <td>
+              {s.startVerse}–{s.endVerse}
+            </td>
+            <td>{s.observation}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</section>

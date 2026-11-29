@@ -1,0 +1,51 @@
+---
+import Base from "../../../layouts/Base.astro";
+import PublicationCard from "../../../components/PublicationCard.astro";
+import SectionTitle from "../../../components/SectionTitle.astro";
+import { weeks, publications } from "../../../utils/library";
+import { weekLabel } from "../../../utils/dates";
+export async function getStaticPaths() {
+  return (await weeks()).map((w) => ({
+    params: { year: String(w.data.year), week: w.id },
+    props: { w },
+  }));
+}
+const { w } = Astro.props;
+const entries = (await publications()).filter((p) =>
+  p.data.weeks.includes(w.id),
+);
+const title = w.data.readings.join(" · ");
+---
+
+<Base title={title}
+  ><p class="breadcrumb">
+    <a href="/come-follow-me/">Come, Follow Me</a> / <a
+      href={"/come-follow-me/" + w.data.year + "/"}
+    >
+      {w.data.year}
+    </a> / {w.data.standardWork}
+  </p>
+  <header class="page-head">
+    <p class="kicker">{weekLabel(w.data.start, w.data.end)}</p><h1>
+      {title}
+    </h1><p class="deck">
+      Assigned readings from the {w.data.year + " " + w.data.standardWork} curriculum.
+    </p><a class="button" href={w.data.officialUrl}>Read the official lesson</a>
+  </header><SectionTitle title="Companion graphics" />
+  {
+    entries.length ? (
+      <div class="pub-grid">
+        {entries.map((p) => (
+          <PublicationCard entry={p} />
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <p>No companion graphic has been published for this week.</p>
+        <a class="text-link" href="/journal/">
+          Browse other visual studies
+        </a>
+      </div>
+    )
+  }</Base
+>

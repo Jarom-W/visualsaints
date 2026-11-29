@@ -1,0 +1,39 @@
+---
+import Base from "../layouts/Base.astro";
+import registry from "../../../data/sources/registry.json";
+---
+
+<Base title="Sources and methodology"
+  ><header class="page-head">
+    <p class="kicker">Editorial standards</p><h1>
+      Sources &amp; methodology
+    </h1><p class="deck">
+      Start with the original passage. Each visual study identifies its
+      references, editorial choices, and the limits of its data.
+    </p>
+  </header><div class="prose narrow">
+    <h2>Source register</h2><p>
+      Verified references support a published study or curriculum entry.
+      Candidate sources are under consideration for future research. Permission
+      to redistribute source material is recorded independently.
+    </p>{
+      registry.map((s) => (
+        <section class="source-item">
+          <h3>
+            <a href={s.url}>{s.name}</a>
+          </h3>
+          <p>
+            {s.publisher} ·{" "}
+            {s.verification === "verified-reference"
+              ? "Verified reference"
+              : "Candidate source"}
+          </p>
+          <p>{s.description}</p>
+          <p>
+            <strong>Redistribution</strong> · {s.redistribution}
+          </p>
+        </section>
+      ))
+    }
+  </div></Base
+>

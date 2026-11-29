@@ -221,3 +221,12 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Website build products and author environments
+node_modules/
+.astro/
+!website/public/downloads/
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+.DS_Store

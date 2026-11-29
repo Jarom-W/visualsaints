@@ -1,0 +1,24 @@
+---
+import Base from "../../layouts/Base.astro";
+import CollectionCards from "../../components/CollectionCards.astro";
+import SectionTitle from "../../components/SectionTitle.astro";
+import { categories, categoryIds } from "../../utils/categories";
+---
+
+<Base title="Collections"
+  ><header class="page-head">
+    <p class="kicker">Browse by subject</p><h1>Collections</h1><p class="deck">
+      Follow a study question across scriptures, seasons, and history.
+    </p>
+  </header><CollectionCards />
+  <SectionTitle title="Collection directory" /><ul class="directory">
+    {
+      categoryIds.map((id) => (
+        <li>
+          <a href={"/collections/" + id + "/"}>{categories[id][0]}</a>
+          <p>{categories[id][1]}</p>
+        </li>
+      ))
+    }
+  </ul></Base
+>

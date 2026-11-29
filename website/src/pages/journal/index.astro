@@ -1,0 +1,61 @@
+---
+import Base from "../../layouts/Base.astro";
+import PublicationCard from "../../components/PublicationCard.astro";
+import { publications } from "../../utils/library";
+import { categories } from "../../utils/categories";
+const all = await publications();
+---
+
+<Base title="Journal"
+  ><header class="page-head">
+    <p class="kicker">Publications</p><h1>The visual journal</h1><p
+      class="deck"
+    >
+      Illustrated studies for reading, teaching, and discussion.
+    </p>
+  </header>
+  <div class="journal-search" hidden>
+    <label for="search">Search the journal</label><input
+      id="search"
+      type="search"
+      placeholder="Search by title, scripture, or topic"
+      autocomplete="off"
+    />
+  </div>
+  <p role="status" id="search-count"></p><div class="pub-grid">
+    {
+      all.map((p) => (
+        <div
+          data-search={[
+            p.data.title,
+            p.data.subtitle,
+            ...p.data.tags,
+            ...p.data.categories.map((c) => categories[c][0]),
+          ]
+            .join(" ")
+            .toLowerCase()}
+        >
+          <PublicationCard entry={p} />
+        </div>
+      ))
+    }
+  </div>
+</Base>
+<script>
+  document.querySelector<HTMLElement>(".journal-search")!.hidden = false;
+  const input = document.querySelector<HTMLInputElement>("#search")!;
+  if (location.hash === "#search") input.focus();
+  input.addEventListener("input", () => {
+    const q = input.value.trim().toLowerCase();
+    let count = 0;
+    for (const row of document.querySelectorAll<HTMLElement>("[data-search]")) {
+      row.hidden = !row.dataset.search!.includes(q);
+      if (!row.hidden) count++;
+    }
+    document.querySelector("#search-count")!.textContent = q
+      ? count === 0
+        ? "No matching publications. Try another title or scripture."
+        : count + " matching publication" + (count === 1 ? "" : "s")
+      : "";
+  });
+</script>

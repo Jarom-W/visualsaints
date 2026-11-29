@@ -1,0 +1,29 @@
+{
+  "id": "parables-of-the-lost",
+  "sourceId": "luke-15",
+  "verifiedOn": "2026-11-29",
+  "reference": "Luke 15",
+  "sections": [
+    {
+      "sequence": 1,
+      "subject": "The lost sheep",
+      "startVerse": 3,
+      "endVerse": 7,
+      "observation": "The shepherd carries the sheep home and gathers his friends and neighbors."
+    },
+    {
+      "sequence": 2,
+      "subject": "The lost coin",
+      "startVerse": 8,
+      "endVerse": 10,
+      "observation": "The woman searches her house and invites others to share her joy."
+    },
+    {
+      "sequence": 3,
+      "subject": "The two sons",
+      "startVerse": 11,
+      "endVerse": 32,
+      "observation": "The father welcomes his returning son and goes out to speak to his elder son."
+    }
+  ]
+}

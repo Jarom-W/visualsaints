@@ -1,0 +1,53 @@
+---
+import Base from "../../layouts/Base.astro";
+import { categories, categoryIds } from "../../utils/categories";
+import { publications } from "../../utils/library";
+import PublicationCard from "../../components/PublicationCard.astro";
+export function getStaticPaths() {
+  return categoryIds.map((category) => ({ params: { category } }));
+}
+const id = Astro.params.category;
+const entries = (await publications()).filter((p) =>
+  p.data.categories.includes(id),
+);
+const [name, description] = categories[id];
+---
+
+<Base title={name} description={description}
+  ><p class="breadcrumb">
+    <a href="/collections/">Collections</a> / {name}
+  </p><header class="page-head">
+    <p class="kicker">Collection</p><h1>{name}</h1><p class="deck">
+      {description}
+    </p>
+  </header>
+  {
+    id === "come-follow-me" && (
+      <p>
+        <a class="button" href="/come-follow-me/">
+          Browse the weekly curriculum
+        </a>
+      </p>
+    )
+  }
+  {
+    entries.length ? (
+      <div class="pub-grid">
+        {entries.map((entry) => (
+          <PublicationCard entry={entry} />
+        ))}
+      </div>
+    ) : (
+      <div class="empty">
+        <h2>Awaiting its first study</h2>
+        <p>
+          Visual studies for this collection will appear here as they are
+          published.
+        </p>
+        <a class="text-link" href="/journal/">
+          Explore the journal
+        </a>
+      </div>
+    )
+  }</Base
+>

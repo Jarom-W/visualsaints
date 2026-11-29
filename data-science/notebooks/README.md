@@ -1,0 +1,1 @@
+Run `uv sync --locked --group notebooks` and `uv run --group notebooks jupyter lab` from data-science. Keep exploratory work here. Move repeatable transformations into pipelines before publishing a result. Clear notebook output that contains third-party data.
