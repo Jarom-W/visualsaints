@@ -33,11 +33,10 @@ The English weekly schedule has one active assignment on a given date. ISO dates
 
 The local preview, search, and visit-date calculation use no external APIs. Fonts are self-hosted. The project includes no analytics, subscriber store, or server runtime.
 
-## Eventual Cloudflare Pages deployment
+## Production hosting
 
-1. Complete editorial and rights review, then run both CI jobs on the commit intended for release. Review the static preview and test the classroom slide and print PDF.
-2. When the owner authorizes deployment, connect the GitHub repository to a **Cloudflare Pages** project. Use production branch `main`, root directory `website`, build command `npm run build`, and output directory `dist` relative to that root. Use Node 24.22.3 from `.node-version` or set `NODE_VERSION` accordingly. Keep the repository checkout intact because the site reads the sibling source registry.
-3. Verify the Pages preview. Check a deep article URL, the weekly archive, fonts, downloads, RSS, and the 404 page. For crawlers, production canonicals point to `https://visualsaints.org`.
-4. When the owner controls the domain and authorizes activation, add `visualsaints.org` to the Pages project's custom domains, follow its DNS instructions, and verify HTTPS and canonical URLs. Confirm the chosen hosting privacy settings before announcing the site.
+GitHub-hosted CI validates the website and research environment. A container job packages the tested site output with nginx, exercises deep links, MIME types, downloads, the custom 404 page, and a switch to a previous image and back. Successful pushes to main publish a versioned Linux amd64 container archive in GitHub Releases. Pull requests run on GitHub-hosted infrastructure with read-only repository access.
 
-The build produces ordinary files and requires no adapter, Cloudflare Functions, secrets, Python runtime, or database at the host. The CI workflow only checks the repository. [Cloudflare Pages Astro deployment guide](https://developers.cloudflare.com/pages/framework-guides/deploy-an-astro-site/)
+The Ubuntu host checks releases over outbound HTTPS. The updater verifies the archive digest, matches the image revision to the release commit, and starts the non-root, read-only container through Docker Compose. It retains the previous image for rollback. Replacing the single container can briefly interrupt requests. A host-managed Cloudflare Tunnel can forward the public hostname to the loopback HTTP origin. Deployment and public DNS status belong in the [canonical project state](PROJECT_STATE.md).
+
+The site container serves static files. It requires no Node or Python runtime, credentials, access logs, or Docker socket. The origin and tunnel can be managed independently. See the [hosting direction](HOMELAB_DEPLOYMENT.md).

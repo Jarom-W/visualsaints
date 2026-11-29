@@ -6,7 +6,7 @@ Maintain the independent static publication, validated weekly archive, provenanc
 
 ## First editorial release
 
-Review the Luke 15 study with a teacher and a second scripture reader. Test the slide on a television and the PDF on paper. Resolve the license for original software and the intended reuse terms for original editorial assets. Add further verified weekly metadata as study material becomes available. Proceed with Cloudflare Pages and the custom domain when the owner authorizes launch.
+Review the Luke 15 study with a teacher and a second scripture reader. Test the slide on a television and the PDF on paper. Resolve the license for original software and the intended reuse terms for original editorial assets. Add further verified weekly metadata as study material becomes available. Validate the owner-operated Ubuntu origin and the public hostname through Cloudflare Tunnel. Track rollout status in the [canonical project state](PROJECT_STATE.md).
 
 ## Broader collections
 

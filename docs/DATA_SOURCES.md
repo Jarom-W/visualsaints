@@ -2,6 +2,8 @@
 
 The machine-readable register lives in [data/sources/registry.json](../data/sources/registry.json). Its [JSON Schema](../data/schemas/source-registry.schema.json) defines the required fields. The website uses the same register for source attribution.
 
+The [research source guide](project/03_SOURCE_REGISTRY.md) supplies discovery notes. Its BYU-01 and BYU-02 entries correspond to the registry IDs `byu-scripture-citation-index` and `byu-general-conference-footnotes`. The machine-readable registry governs published attribution and verification status.
+
 ## Recording a source
 
 Assign a stable ID and enter its name, canonical URL, publisher, description, acquisition date, coverage, license, redistribution status, attribution requirements, verification status, and limitations. Use a null acquisition date for a source that was consulted online without taking a copy. Record the review date and scope in the limitations or the specific verified dataset. A verified reference means someone checked the cited material. Reuse permissions are a separate field.

@@ -30,4 +30,10 @@ The CI definition is present. A hosted GitHub Actions result, Cloudflare deploym
 2. Give a Sunday School teacher the slide and one discussion question. Ask what they can read from the back of the room. Print the PDF and revise labels or contrast if needed.
 3. Agree on original asset reuse terms and the code license. Confirm attribution and permission for each downloadable item.
 4. Select the next visual question and identify its smallest verifiable unit of data. One candidate is a two-account Resurrection reading guide, with each observation tied to a verse and differences preserved.
-5. Add verified curriculum weeks as needed. Follow the Cloudflare procedure in the architecture guide when the owner is ready to publish.
+5. Add verified curriculum weeks as needed. The homelab release process below supersedes the original Pages proposal.
+
+## 2026-11-29 · Ubuntu release pipeline
+
+The imported ChatGPT project guides establish the editorial workspace, research playbook, and owner-operated hosting direction. The repository content schemas and machine-readable source register remain authoritative. The existing Luke 15 graphic and five classroom downloads are the first release payload.
+
+The release workflow targets Ubuntu Docker and a separately managed Cloudflare Tunnel. GitHub Actions builds and tests the static site and container, then publishes versioned images from main. Host installation and public HTTPS verification are independent rollout steps. See the [hosting architecture](ARCHITECTURE.md).

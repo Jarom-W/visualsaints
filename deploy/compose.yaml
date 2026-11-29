@@ -1,0 +1,12 @@
+services:
+  web:
+    image: ${VISUAL_SAINTS_IMAGE:?Set the tested release image}
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=16m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    ports:
+      - "127.0.0.1:${VISUAL_SAINTS_PORT:-18432}:8080"

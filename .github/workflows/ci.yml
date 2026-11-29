@@ -20,6 +20,12 @@ jobs:
       - run: npm run check
       - run: npm run build
       - run: npm test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tested-site
+          path: website/dist/
+          if-no-files-found: error
+          retention-days: 2
   research:
     runs-on: ubuntu-latest
     defaults:
@@ -34,3 +40,80 @@ jobs:
       - run: uv sync --locked --python 3.14
       - run: uv run --locked ruff check .
       - run: uv run --locked pytest
+  container:
+    needs: [website, research]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-site
+          path: deploy/dist
+      - name: Build and exercise the release container
+        env:
+          COMPOSE_PROJECT_NAME: visualsaints-ci
+          VISUAL_SAINTS_PORT: "18432"
+        run: |
+          set -euo pipefail
+          build_dir="$RUNNER_TEMP/image-context"
+          mkdir "$build_dir"
+          cp deploy/Dockerfile deploy/nginx.conf "$build_dir/"
+          mv deploy/dist "$build_dir/dist"
+          docker build --build-arg REVISION="$GITHUB_SHA" -t "visualsaints:$GITHUB_SHA" "$build_dir"
+          export VISUAL_SAINTS_IMAGE="visualsaints:$GITHUB_SHA"
+          docker compose -f deploy/compose.yaml up -d --wait --wait-timeout 45
+          deploy/smoke.sh http://127.0.0.1:18432 "$GITHUB_SHA"
+
+          # Rehearse recovery with a second identifiable image of the same site.
+          fixture=0000000000000000000000000000000000000000
+          docker build --build-arg REVISION="$fixture" -t "visualsaints:$fixture" "$build_dir"
+          export STATE_DIRECTORY="$RUNNER_TEMP/deploy-state"
+          mkdir "$STATE_DIRECTORY"
+          echo "$GITHUB_SHA" > "$STATE_DIRECTORY/current"
+          echo "$fixture" > "$STATE_DIRECTORY/previous"
+          deploy/release.sh rollback
+          deploy/smoke.sh http://127.0.0.1:18432 "$fixture"
+          deploy/release.sh rollback
+          deploy/smoke.sh http://127.0.0.1:18432 "$GITHUB_SHA"
+          docker compose -f deploy/compose.yaml down
+      - name: Export the tested image
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker save "visualsaints:$GITHUB_SHA" | gzip -1 > "$RUNNER_TEMP/visualsaints-linux-amd64.tar.gz"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        with:
+          name: tested-image
+          path: ${{ runner.temp }}/visualsaints-linux-amd64.tar.gz
+          if-no-files-found: error
+          retention-days: 2
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: container
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: visualsaints-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: tested-image
+      - name: Publish a versioned container for the homelab
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          if [[ $head != "$GITHUB_SHA" ]]; then echo "A newer commit is on main."; exit 0; fi
+          tag="homelab-$GITHUB_SHA"
+          if [[ $(gh release view "$tag" --repo "$GITHUB_REPOSITORY" --json assets,isDraft --jq '.isDraft == false and any(.assets[]; .name == "visualsaints-linux-amd64.tar.gz" and .state == "uploaded")' 2>/dev/null || true) == true ]]; then
+            echo "This revision is already published."
+            exit 0
+          fi
+          if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --title "Homelab · ${GITHUB_SHA:0:8}" --notes "CI-tested static site container for Linux amd64."
+          fi
+          gh release upload "$tag" visualsaints-linux-amd64.tar.gz --repo "$GITHUB_REPOSITORY" --clobber
+          gh release edit "$tag" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease --latest=false

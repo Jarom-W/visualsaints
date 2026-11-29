@@ -4,7 +4,7 @@ Preserve a free, independent, static publication. Design for a teacher who has a
 
 ## Before editing
 
-- Read the relevant guide in `docs/`. For a new story, start with `PUBLISHING_WORKFLOW.md`. Consult `PROJECT_STATE.md` for open decisions.
+- Read the [project instructions](docs/project/01_PROJECT_INSTRUCTIONS.md), [vision](docs/project/02_VISION.md), and [canonical project state](docs/PROJECT_STATE.md) before substantial work. Read the relevant guide in `docs/`. For a new story, start with `PUBLISHING_WORKFLOW.md`. Consult `PROJECT_STATE.md` for open decisions.
 - Use the Node version in `website/.node-version` and the research environment in `data-science/pyproject.toml`. Commit lockfile changes with dependency changes.
 - Respect the existing worktree and retain published story IDs and week IDs. A title can change independently of its permanent URL.
 

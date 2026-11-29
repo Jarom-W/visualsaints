@@ -56,6 +56,6 @@ For exploration, run `uv sync --locked --group notebooks` and `uv run --group no
 
 ## Publishing and deployment
 
-Start with the [publishing workflow](docs/PUBLISHING_WORKFLOW.md) and [editorial guidelines](docs/EDITORIAL_GUIDELINES.md). The [project state](docs/PROJECT_STATE.md) records verified content and open decisions. The [architecture guide](docs/ARCHITECTURE.md) includes Cloudflare Pages settings and the deployment checklist.
+Start with the [publishing workflow](docs/PUBLISHING_WORKFLOW.md) and [editorial guidelines](docs/EDITORIAL_GUIDELINES.md). The [project state](docs/PROJECT_STATE.md) records verified content and open decisions. The [architecture guide](docs/ARCHITECTURE.md) describes the Ubuntu hosting model. The [project charter](docs/project/02_VISION.md) connects the repository with the editorial and research workspace.
 
 Software licensing is pending owner review. See [licensing boundaries](LICENSE) and the [source registry guide](docs/DATA_SOURCES.md). Visual Saints is not affiliated with or endorsed by The Church of Jesus Christ of Latter-day Saints.

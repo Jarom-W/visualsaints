@@ -1,0 +1,16 @@
+[Unit]
+Description=Deploy the tested Visual Saints container
+Wants=network-online.target
+After=network-online.target docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+StateDirectory=visualsaints
+StateDirectoryMode=0700
+ExecStart=/usr/local/lib/visualsaints/release.sh
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
