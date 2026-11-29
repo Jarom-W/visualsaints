@@ -230,3 +230,4 @@ data/raw/*
 !data/raw/.gitkeep
 !data/raw/README.md
 .DS_Store
+/.weekly-review/

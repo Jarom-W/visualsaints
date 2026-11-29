@@ -31,3 +31,13 @@ Optional fields include `tags`, `type`, `evergreen`, `socialGraphic`, `supportin
 ## Add a curriculum week
 
 Add one JSON file under `website/src/content/curriculum/`. Use the inclusive start date as the filename and stable week ID. Copy the structure of [the November 23 entry](../website/src/content/curriculum/2026-11-23.json). Verify the year, standard work, inclusive date range, assigned readings, official URL, and verification date. Add or update its curriculum source registry record. The year archive and permanent lesson route are generated automatically, including weeks with zero studies. An unverified week needs no placeholder file.
+
+## Sunday email review
+
+The homelab editorial worker prepares five 16:9 reading guides for the lesson beginning the following Monday. It checks the official manual and scripture passages, then sends a private email containing the five PNGs, discussion questions, teaching suggestions, and source links. Its Sunday timer starts at 8 a.m. America/Denver.
+
+Reply directly to the latest review email from the designated review address. **Approved** on its own approves the entire pictured edition. Otherwise, describe edits by title or slide number. The worker generates another version and sends it for review with a new subject. Reply checks run every ten minutes. A version can remain in review indefinitely.
+
+Approval copies the reviewed PNG and SVG files into five publications linked to the curriculum week. The publisher records the reading outlines and source metadata, pushes to main, and checks that staging serves the five approved graphics after CI/CD. Review addresses, correspondence, version fingerprints, and unpublished graphics stay in the ignored, private `.weekly-review/` directory. Back up this directory privately if moving the worker.
+
+The implementation and systemd user units are in `editorial/`. The sender authenticates through the homelab user's existing Codex Gmail connection. Publication uses the existing GitHub CLI login. To inspect the queue on the host, use `systemctl --user list-timers 'visualsaints-editor@*'` and `journalctl --user -u visualsaints-editor@poll.service`. To pause delivery and reply polling, stop both timers. To make the pause persist across reboots, disable both timers.

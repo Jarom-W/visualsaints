@@ -40,6 +40,7 @@ jobs:
       - run: uv sync --locked --python 3.14
       - run: uv run --locked ruff check .
       - run: uv run --locked pytest
+      - run: uv run --locked python ../editorial/check_workflow.py
   container:
     needs: [website, research]
     runs-on: ubuntu-latest

@@ -1,0 +1,12 @@
+[Unit]
+Description=Visual Saints editorial worker (%i)
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/work/visualsaints
+ExecStart=%h/work/visualsaints/data-science/.venv/bin/python editorial/weekly.py %i
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+Environment=GIT_TERMINAL_PROMPT=0
+UMask=0077
+TimeoutStartSec=45min

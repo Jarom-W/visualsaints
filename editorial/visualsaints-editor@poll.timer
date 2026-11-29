@@ -1,0 +1,10 @@
+[Unit]
+Description=Process Visual Saints review replies
+
+[Timer]
+OnBootSec=2min
+OnUnitInactiveSec=10min
+Unit=visualsaints-editor@poll.service
+
+[Install]
+WantedBy=timers.target

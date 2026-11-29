@@ -1,0 +1,11 @@
+[Unit]
+Description=Prepare the coming week's five Visual Saints classroom graphics
+
+[Timer]
+OnCalendar=Sun *-*-* 08:00:00 America/Denver
+Persistent=true
+AccuracySec=1s
+Unit=visualsaints-editor@sunday.service
+
+[Install]
+WantedBy=timers.target
